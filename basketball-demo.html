@@ -1,0 +1,1646 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f7fc" />
+  <title>华师篮球 · 校园赛事中心 — 交互式产品 Demo (v3.0.0)</title>
+  <style>
+    :root {
+      --bg: #f4f7fc;
+      --surface: #ffffff;
+      --surface-soft: #f8fafd;
+      --navy: #14366b;
+      --navy-dark: #0c2347;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --amber: #ea580c;
+      --amber-soft: #fff7ed;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .demo-pill {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #fed7aa;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .role-switch {
+      display: flex;
+      background: #e9eff8;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 3px;
+    }
+    .role-btn {
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .role-btn:hover { background: rgba(255,255,255,0.6); }
+    .role-btn.active {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(20, 54, 107, 0.25);
+    }
+    .badge-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .badge-dot.zero { display: none; }
+    .subnav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .subnav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 11px 14px;
+      border-bottom: 2.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { color: var(--navy); }
+    .tab-btn.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+    }
+    .container {
+      max-width: 1180px;
+      margin: 18px auto 48px;
+      padding: 0 18px;
+    }
+    .notice-banner {
+      background: #eef4ff;
+      border: 1px solid #c7d9ff;
+      color: #1e3a8a;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .grid { display: grid; gap: 16px; }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 900px) {
+      .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .grid-4, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .kpi.accent-amber { border-top: 3px solid var(--amber); }
+    .kpi.accent-blue { border-top: 3px solid var(--blue); }
+    .kpi.accent-green { border-top: 3px solid var(--green); }
+    .kpi.accent-purple { border-top: 3px solid var(--purple); }
+    .kpi.accent-red { border-top: 3px solid var(--red); }
+
+    /* Hero Carousel */
+    .hero {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 228px;
+      color: #fff;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 26px rgba(20, 54, 107, 0.22);
+      margin-bottom: 16px;
+      transition: background 0.35s ease;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -55px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 22px solid rgba(255,255,255,0.08);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 24px; font-weight: 800; line-height: 1.28; max-width: 660px; }
+    .hero p { font-size: 13.5px; opacity: 0.92; margin-top: 8px; max-width: 620px; }
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+    .carousel-dots { display: flex; gap: 6px; }
+    .carousel-dot {
+      width: 24px; height: 6px; border-radius: 999px;
+      background: rgba(255,255,255,0.35); border: none; cursor: pointer;
+    }
+    .carousel-dot.active { background: #fff; width: 38px; }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      border: 1px solid transparent; border-radius: 8px;
+      padding: 7px 14px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn-sm { padding: 4px 10px; font-size: 12px; border-radius: 6px; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-amber:hover { background: #c2410c; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: #166534; }
+    .btn-danger { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-ghost { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { background: var(--surface-soft); border-color: #cbd5e1; }
+    .btn-hero { background: #fff; color: var(--navy); }
+    .btn-hero:hover { background: #f1f5f9; }
+
+    .status {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11.5px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .st-open { background: var(--blue-soft); color: var(--blue); }
+    .st-live { background: var(--amber-soft); color: var(--amber); }
+    .st-done { background: #f1f5f9; color: #475569; }
+    .st-ok { background: var(--green-soft); color: var(--green); }
+    .st-wait { background: var(--purple-soft); color: var(--purple); }
+    .st-err { background: var(--red-soft); color: var(--red); }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: var(--surface-soft); color: var(--muted); font-weight: 700; font-size: 12px; }
+    tr:last-child td { border-bottom: none; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .center { text-align: center; }
+
+    /* Forms */
+    .form-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+    .input {
+      border: 1px solid var(--border); border-radius: 7px;
+      padding: 6px 10px; font-size: 13px; background: #fff; color: var(--text);
+    }
+    .input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+    .input.invalid { border-color: var(--red); background: var(--red-soft); }
+    .cell-input {
+      width: 58px; text-align: center; padding: 3px 5px;
+      border: 1px solid var(--border); border-radius: 5px; font-variant-numeric: tabular-nums;
+    }
+    .cell-input.err { border-color: var(--red); background: var(--red-soft); color: var(--red); font-weight: 700; }
+
+    /* Match Card */
+    .match-card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+      background: var(--surface); cursor: pointer; transition: border-color 0.15s, transform 0.15s;
+    }
+    .match-card:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .score-line {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 8px 0; font-weight: 700; font-size: 15px;
+    }
+    .score-num { font-size: 20px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+
+    /* Progress bar */
+    .progress {
+      height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px;
+    }
+    .progress-bar {
+      height: 100%; background: var(--blue); transition: width 0.25s linear;
+    }
+    .progress-bar.ok { background: var(--green); }
+    .progress-bar.err { background: var(--red); }
+
+    /* Architecture blocks */
+    .arch-flow {
+      display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; margin: 10px 0;
+    }
+    .arch-box {
+      flex: 1 1 170px; background: var(--surface-soft); border: 1.5px solid #cbd5e1;
+      border-radius: 10px; padding: 12px; text-align: center;
+    }
+    .arch-box.hi { border-color: var(--blue); background: var(--blue-soft); }
+    .arch-box.warn { border-color: var(--amber); background: var(--amber-soft); }
+    .arch-box h4 { font-size: 13px; color: var(--navy); margin-bottom: 4px; }
+    .arch-box p { font-size: 11.5px; color: var(--muted); }
+
+    /* Filter chips */
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--border); background: #fff; color: var(--muted);
+      padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* Modal */
+    .modal-mask {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      display: none; align-items: center; justify-content: center;
+      padding: 18px; z-index: 100;
+    }
+    .modal-mask.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 14px; max-width: 720px; width: 100%;
+      max-height: 86vh; overflow-y: auto; padding: 20px 22px; box-shadow: var(--shadow-lg);
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed; right: 18px; bottom: 18px; z-index: 120;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .toast {
+      background: #0f172a; color: #fff; padding: 10px 14px; border-radius: 9px;
+      font-size: 13px; box-shadow: var(--shadow-lg); max-width: 340px;
+      border-left: 4px solid var(--blue);
+    }
+    .toast.ok { border-left-color: #22c55e; }
+    .toast.err { border-left-color: #ef4444; }
+    .toast.warn { border-left-color: #f97316; }
+
+    .hidden { display: none !important; }
+    .log-line {
+      font-size: 12px; padding: 6px 0; border-bottom: 1px dashed var(--border);
+      display: flex; justify-content: space-between; gap: 10px;
+    }
+    .decision-card {
+      border-left: 4px solid var(--blue); background: var(--surface-soft);
+      padding: 12px 14px; border-radius: 0 10px 10px 0;
+    }
+    .decision-card.amber { border-left-color: var(--amber); }
+    .decision-card.green { border-left-color: var(--green); }
+    .decision-card.purple { border-left-color: var(--purple); }
+    .decision-card h4 { font-size: 14px; color: var(--navy); margin-bottom: 4px; }
+    .decision-card p { font-size: 12.5px; color: #334155; }
+    .gallery-thumb {
+      height: 124px; border-radius: 9px; display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 10px; color: #fff; font-weight: 700; font-size: 13px;
+      cursor: pointer; position: relative; overflow: hidden;
+    }
+    .play-badge {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(0,0,0,0.55); font-size: 11px; padding: 2px 7px; border-radius: 6px;
+    }
+    footer {
+      text-align: center; color: var(--muted); font-size: 12px;
+      padding: 18px; border-top: 1px solid var(--border); margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><a href="./index.html" style="font-size:12px;color:#14366b;text-decoration:none;font-weight:600;background:#e9eff8;padding:5px 10px;border-radius:7px;margin-right:4px;">← 返回作品集</a>
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#14366b"/>
+          <circle cx="18" cy="18" r="10.5" fill="#ea580c" stroke="#fff" stroke-width="1.6"/>
+          <path d="M7.8 18h20.4M18 7.5v21M10.5 10.8c3.2 2.4 3.2 12 0 14.4M25.5 10.8c-3.2 2.4-3.2 12 0 14.4" stroke="#fff" stroke-width="1.35"/>
+        </svg>
+        <div>
+          <div class="brand-title">
+            华师篮球 · 校园赛事中心
+            <span class="demo-pill">离线交互 Demo</span>
+          </div>
+          <div class="brand-sub">v3.0.0 作品集演示（纯模拟数据 · 真实系统架构还原）</div>
+        </div>
+      </div>
+
+      <div class="role-switch" role="tablist" aria-label="视角切换">
+        <button class="role-btn active" data-role="student" onclick="switchRole('student')">
+          学生 / 队长前台
+        </button>
+        <button class="role-btn" data-role="admin" onclick="switchRole('admin')">
+          管理员工作区
+          <span id="topAdminBadge" class="badge-dot">4</span>
+        </button>
+        <button class="role-btn" data-role="pm" onclick="switchRole('pm')">
+          PM 复盘 &amp; 架构
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="subnav" class="subnav">
+    <div id="subnavInner" class="subnav-inner"></div>
+  </nav>
+
+  <main class="container">
+    <div class="notice-banner">
+      <div>
+        <strong>演示提示：</strong>本页面为 <strong>scnu-basketball（v3.0.0）</strong> 的无后端交互体验版，所有操作实时联动。推荐体验：
+        <strong>① 前台报名（含球衣号查重 &amp; 满员自动候补递补）</strong> →
+        <strong>② 切到“管理员工作区”消掉红点</strong> →
+        <strong>③ 试玩圆圈排程算法、三块表校验与视频转码队列</strong>。
+      </div>
+      <button class="btn btn-sm btn-ghost" onclick="resetDemo()">重置演示数据</button>
+    </div>
+
+    <!-- ==================== STUDENT / PUBLIC VIEWS ==================== -->
+    <section id="view-student-home" class="view">
+      <div id="heroBox" class="hero"></div>
+
+      <div class="grid grid-4" style="margin-bottom:16px;">
+        <div class="kpi accent-blue">
+          <div class="kpi-label">本学期公开赛事</div>
+          <div class="kpi-val" id="kpiEvents">3</div>
+          <div class="kpi-sub">草稿 / 已取消前台自动隐藏</div>
+        </div>
+        <div class="kpi accent-amber">
+          <div class="kpi-label">已审核参赛队伍</div>
+          <div class="kpi-val" id="kpiTeams">18</div>
+          <div class="kpi-sub">覆盖 12 个学院</div>
+        </div>
+        <div class="kpi accent-green">
+          <div class="kpi-label">注册认证球员</div>
+          <div class="kpi-val">214</div>
+          <div class="kpi-sub">跨赛事生涯数据自动汇总</div>
+        </div>
+        <div class="kpi accent-purple">
+          <div class="kpi-label">已发布场次 / 集锦</div>
+          <div class="kpi-val">42 / 19</div>
+          <div class="kpi-sub">1080p H.264 边下边播</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">热门赛事</div>
+            <button class="btn btn-sm btn-ghost" onclick="switchTab('events')">查看全部 &amp; 体验报名 →</button>
+          </div>
+          <div id="homeEventsList" class="grid" style="gap:10px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">校园篮球新闻 <span class="muted" style="font-weight:400;">（Tiptap 编辑 + nh3 双重清洗）</span></div>
+          </div>
+          <div id="homeNewsList" class="grid" style="gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-student-events" class="view hidden">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div class="card-title">赛事中心</div>
+          <div class="chips" id="eventFilterChips"></div>
+        </div>
+        <div id="eventsGrid" class="grid grid-3"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🔥 实时交互：团队报名、球衣号查重 &amp; 满员候补递补</div>
+            <div class="muted">对应后端 <code>event_registration.py</code>（<code>SELECT ... FOR UPDATE</code> 锁赛事行，按 <code>(submitted_at, id)</code> 递补）</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="status st-open" id="capBadge">名额 2 / 2（已满，新报名将进候补）</span>
+            <button class="btn btn-sm btn-amber" onclick="simulateWithdraw()">模拟 1 队退赛（触发自动递补）</button>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div>
+            <div style="font-weight:700;margin-bottom:6px;color:var(--navy);">提交新队伍报名（2026“体科杯”学院男篮 5v5）</div>
+            <div class="form-row">
+              <input id="teamNameInput" class="input" style="flex:1;min-width:180px;" placeholder="输入队名，如：计算机飞鹰队" value="软件学院雷霆队" />
+            </div>
+            <div class="muted" style="margin-bottom:6px;">队员球衣号限制 <strong>0–99</strong>，同队有效成员不可重复（试试把两人改成同号）：</div>
+            <div id="rosterInputs" class="grid" style="gap:6px;margin-bottom:10px;"></div>
+            <div id="jerseyError" class="muted hidden" style="color:var(--red);font-weight:600;margin-bottom:8px;"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="submitTeamReg()">提交报名</button>
+              <button class="btn btn-ghost" onclick="fillDuplicateJersey()">故意制造重复号码</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-weight:700;margin-bottom:6px;color:var(--navy);">当前报名与候补队列（实时状态）</div>
+            <table>
+              <thead>
+                <tr><th>队伍</th><th>球衣号</th><th>状态</th><th class="num">顺序</th></tr>
+              </thead>
+              <tbody id="regQueueBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-student-schedule" class="view hidden">
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">近期赛程（点击完赛场次看技术统计 &amp; 提纠错）</div>
+          </div>
+          <div id="publicMatchesList" class="grid" style="gap:10px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">A 组积分榜（单循环）</div>
+            <span class="muted">胜 2 分 / 负 1 分</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>#</th><th>球队</th><th class="center">胜-负</th><th class="num">净胜分</th><th class="num">积分</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><strong>体科猛龙队</strong></td><td class="center">2 - 0</td><td class="num">+19</td><td class="num"><strong>4</strong></td></tr>
+              <tr><td>2</td><td><strong>光电先锋队</strong></td><td class="center">1 - 1</td><td class="num">+3</td><td class="num"><strong>3</strong></td></tr>
+              <tr><td>3</td><td><strong>数科星火队</strong></td><td class="center">1 - 1</td><td class="num">-4</td><td class="num"><strong>3</strong></td></tr>
+              <tr><td>4</td><td><strong>经管飓风队</strong></td><td class="center">0 - 2</td><td class="num">-18</td><td class="num"><strong>2</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-student-gallery" class="view hidden">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">比赛照片与视频集锦</div>
+          <span class="muted">图片上传自动去 EXIF 隐私 · 视频后台转码 H.264 1080p + faststart</span>
+        </div>
+        <div class="grid grid-3" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN WORKSPACE VIEWS ==================== -->
+    <section id="view-admin-todo" class="view hidden">
+      <div class="grid grid-4" style="margin-bottom:16px;">
+        <div class="kpi accent-red">
+          <div class="kpi-label">待处理总红点</div>
+          <div class="kpi-val" id="kpiTodoTotal">4</div>
+          <div class="kpi-sub">不做铃铛消息页，只做层级红点</div>
+        </div>
+        <div class="kpi accent-blue">
+          <div class="kpi-label">报名 / 队徽待审</div>
+          <div class="kpi-val" id="kpiTodoReg">2</div>
+          <div class="kpi-sub">审批后自动同步前台</div>
+        </div>
+        <div class="kpi accent-amber">
+          <div class="kpi-label">成绩纠错申请</div>
+          <div class="kpi-val" id="kpiTodoCorr">1</div>
+          <div class="kpi-sub">支持版本化留痕修正</div>
+        </div>
+        <div class="kpi accent-purple">
+          <div class="kpi-label">账号找回 / 改名</div>
+          <div class="kpi-val" id="kpiTodoUser">1</div>
+          <div class="kpi-sub">一次性交付临时密码</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">逐条待办清单（点击处理，红点实时消除）</div>
+            <span class="muted">对应 <code>todo_items.py</code> &amp; <code>badges_api.py</code></span>
+          </div>
+          <div id="todoList" class="grid" style="gap:10px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">实时操作审计日志（<code>audit_logs</code>）</div>
+            <span class="muted">跨阶段修改强制留痕</span>
+          </div>
+          <div id="auditLogList" style="max-height:360px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-admin-schedule" class="view hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">自动排程引擎（真实 <code>circle_rounds</code> 圆圈轮转算法）</div>
+            <div class="muted">对应 <code>scheduling.py</code>：自动处理奇数队轮空、场地时段分配与缓冲冲突</div>
+          </div>
+          <button class="btn btn-primary" onclick="runScheduler()">⚡ 一键生成赛程</button>
+        </div>
+        <div class="form-row" style="margin-bottom:12px;">
+          <label class="muted">参赛队数：</label>
+          <select id="schedCount" class="input">
+            <option value="4">4 支队伍（3 轮 6 场）</option>
+            <option value="5">5 支队伍（5 轮 10 场，含轮空）</option>
+            <option value="6" selected>6 支队伍（5 轮 15 场）</option>
+            <option value="8">8 支队伍（7 轮 28 场）</option>
+          </select>
+          <label class="muted">可用场地：</label>
+          <select id="schedVenues" class="input">
+            <option value="1">1 块（石牌东区 1 号馆）</option>
+            <option value="2" selected>2 块（东区 1 号馆 + 2 号馆）</option>
+          </select>
+          <label class="muted">单场 + 缓冲：</label>
+          <select id="schedSlot" class="input">
+            <option value="60">50 分钟 + 10 分钟缓冲</option>
+            <option value="75" selected>60 分钟 + 15 分钟缓冲</option>
+          </select>
+        </div>
+        <div id="schedOutput"></div>
+      </div>
+    </section>
+
+    <section id="view-admin-results" class="view hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">成绩三块表逐格校验（模拟中文 Excel 导入预览）</div>
+            <div class="muted">对应 <code>result_sheet.py</code>：任改一个格子试试，总分不一致会实时标红拦截发布</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-ghost" onclick="breakSheetDemo()">故意改错一格</button>
+            <button class="btn btn-sm btn-ghost" onclick="resetSheetDemo()">恢复正确数据</button>
+            <button class="btn btn-sm btn-green" id="publishSheetBtn" onclick="publishSheet()">审核发布成绩 v2</button>
+          </div>
+        </div>
+        <div id="sheetValidationBanner" style="margin-bottom:12px;"></div>
+        <div class="grid grid-2" style="margin-bottom:12px;">
+          <div class="card" style="box-shadow:none;background:var(--surface-soft);">
+            <div style="font-weight:700;margin-bottom:8px;">① 比赛总比分</div>
+            <table>
+              <thead><tr><th>球队</th><th class="center">填报总分</th><th class="center">节次合计</th><th class="center">球员合计</th></tr></thead>
+              <tbody id="sheetSummaryBody"></tbody>
+            </table>
+          </div>
+          <div class="card" style="box-shadow:none;background:var(--surface-soft);">
+            <div style="font-weight:700;margin-bottom:8px;">② 四节节次比分（可直接编辑）</div>
+            <table>
+              <thead><tr><th>球队</th><th class="center">Q1</th><th class="center">Q2</th><th class="center">Q3</th><th class="center">Q4</th></tr></thead>
+              <tbody id="sheetPeriodBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="box-shadow:none;background:var(--surface-soft);">
+          <div style="font-weight:700;margin-bottom:8px;">③ 球员技术统计明细（编辑得分触发实时核对）</div>
+          <table>
+            <thead><tr><th>球队</th><th>号</th><th>球员（模拟）</th><th class="center">得分</th><th class="center">篮板</th><th class="center">助攻</th></tr></thead>
+            <tbody id="sheetPlayerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-admin-media" class="view hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">视频集锦异步转码队列（模拟 <code>media_worker.py</code>）</div>
+            <div class="muted">PostgreSQL <code>FOR UPDATE SKIP LOCKED</code> 队列 · 每 60s 租约续约 · 15min 断线自愈 · 单视频上限 1 GB</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-primary" onclick="enqueueVideo('copy')">+ 上传合规 MP4（-c copy）</button>
+            <button class="btn btn-sm btn-amber" onclick="enqueueVideo('transcode')">+ 上传 4K HEVC 竖拍（转码 1080p）</button>
+            <button class="btn btn-sm btn-danger" onclick="enqueueVideo('broken')">+ 上传损坏视频（中文报错）</button>
+          </div>
+        </div>
+        <div id="mediaQueueList" class="grid" style="gap:10px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PM REVIEW & ARCHITECTURE ==================== -->
+    <section id="view-pm-overview" class="view hidden">
+      <div class="grid grid-4" style="margin-bottom:16px;">
+        <div class="kpi accent-blue">
+          <div class="kpi-label">后端代码规模</div>
+          <div class="kpi-val">69 模块</div>
+          <div class="kpi-sub">12,828 行核心代码 / 184 接口</div>
+        </div>
+        <div class="kpi accent-green">
+          <div class="kpi-label">数据库 &amp; 演进</div>
+          <div class="kpi-val">53 表</div>
+          <div class="kpi-sub">PostgreSQL 17 · 43 次 Alembic 迁移</div>
+        </div>
+        <div class="kpi accent-amber">
+          <div class="kpi-label">k6 并发压测验收</div>
+          <div class="kpi-val">300 人</div>
+          <div class="kpi-sub">整体 P95 &lt; 2s · 错误率 &lt; 1%</div>
+        </div>
+        <div class="kpi accent-purple">
+          <div class="kpi-label">实机总内存占用</div>
+          <div class="kpi-val">261 MB</div>
+          <div class="kpi-sub">免 root 普通用户模式 3 进程</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div class="card-title">单机零 Nginx 架构图（免 root 普通用户模式）</div>
+          <span class="muted">真实运行于高校服务器 <code>~/scnu</code>（Miniconda 自包含 Python 3.13 + PG 17 + FFmpeg 9）</span>
+        </div>
+        <div class="arch-flow">
+          <div class="arch-box">
+            <h4>Vue 3 SPA 前端</h4>
+            <p>35 路由 / 41 懒加载分包<br/>Tiptap 富文本独立拆包<br/>/assets 强缓存 immutable</p>
+          </div>
+          <div class="arch-box hi">
+            <h4>FastAPI + Uvicorn</h4>
+            <p>单进程同源托管 :9080<br/>184 个 REST 接口<br/>Server-Timing + SQL 计数日志</p>
+          </div>
+          <div class="arch-box">
+            <h4>PostgreSQL 17</h4>
+            <p>53 张表 · 仅听 127.0.0.1<br/>FOR UPDATE 行锁防超卖<br/>SKIP LOCKED 充当任务队列</p>
+          </div>
+          <div class="arch-box warn">
+            <h4>独立后台 Worker</h4>
+            <p>FFmpeg 视频转码/截封面<br/>Excel 批量成绩解析<br/>过期候补释放 + 30s 心跳</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div class="card-title">4 个核心 PM 产品取舍（面试讲解重点）</div>
+        </div>
+        <div class="grid grid-2">
+          <div class="decision-card">
+            <h4>1. 做减法：砍掉“铃铛”和消息中心，只留层级红点</h4>
+            <p>高校赛事场景频次低、动作明确。与其做一套没人翻的站内信，不如通过 <code>/me/badges</code> 与 <code>/workspace/badges</code> 把待办聚合为逐层引导的红点，处理完即消，大幅降低师生认知成本。</p>
+          </div>
+          <div class="decision-card amber">
+            <h4>2. 规则与灵活平衡：管理员跨阶段修改强制留痕</h4>
+            <p>线下校赛常有临时换人、顺延截止、补录成绩等需求。系统用状态机约束普通用户和队长，同时允许管理员跨阶段操作，但<strong>强制填写原因并写入 <code>audit_logs</code></strong>，兼顾公平透明与落地效率。</p>
+          </div>
+          <div class="decision-card green">
+            <h4>3. 降低运营门槛：中文 Excel + 三块表校验 + 自动新闻草稿</h4>
+            <p>记录台习惯用 Excel 记分，系统提供中文模板并解析成“比分/节次/球员”三块联动网页表逐格核对；赛事首次发布自动生成一篇新闻草稿，减少重复录入。</p>
+          </div>
+          <div class="decision-card purple">
+            <h4>4. 务实技术选型：不用 Nginx / Celery / MQ</h4>
+            <p>受限于学院服务器无 root 权限，采用 FastAPI 同源托管 SPA + PostgreSQL <code>SKIP LOCKED</code> 队列 + Miniconda 独立运行环境，3 进程常驻仅 261 MB，重启与带回滚更新极简可控。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">AI 产出严格把关：8 项安全与稳定性验收清单</div>
+          <span class="muted">把 AI 当生产工具，而非交付终点</span>
+        </div>
+        <div class="grid grid-2" style="font-size:13px;">
+          <div>✅ <strong>防账号枚举时序攻击：</strong>学号不存在也执行一次 Argon2 虚拟哈希</div>
+          <div>✅ <strong>登录锁定与 CSRF：</strong>5 分钟错 5 次锁 10 分钟；写接口校验 <code>X-Requested-With: SCNU</code></div>
+          <div>✅ <strong>富文本双重防 XSS：</strong><code>nh3</code> 仅放行 11 种标签，入库洗一次、返回再洗一次</div>
+          <div>✅ <strong>图片隐私剥离：</strong>校验真实文件头、限 5000 万像素、去 EXIF/GPS 重编码</div>
+          <div>✅ <strong>文件事务一致性：</strong>监听 <code>after_rollback</code> 自动删回滚上传文件</div>
+          <div>✅ <strong>连接池防死锁：</strong>鉴权后立即 <code>expunge + rollback</code> 归还连接</div>
+          <div>✅ <strong>视频前置拦截：</strong>中间件先读 <code>Content-Length</code>，超 1 GB 秒拒 413</div>
+          <div>✅ <strong>零中断回滚发布：</strong>SHA-256 校验 + <code>cp -an</code> 保旧静态资源 + 失败自动回滚</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    华师篮球 · 校园赛事中心（scnu-basketball v3.0.0）交互式产品 Demo ｜ 仅用于简历与面试作品演示，内置数据均为模拟数据
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="modalMask" class="modal-mask" onclick="if(event.target===this) closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <script>
+    const SLIDES = [
+      {
+        tag: "报名中 · 校园联赛",
+        title: "2026 华师“体科杯”学院男篮 5v5 联赛火热开启",
+        desc: "支持线上建队、球衣号 0–99 自动查重、队徽审核与满员自动候补递补。点击立即体验完整报名流程。",
+        cta: "体验报名 & 候补 →",
+        action: () => switchTab("events"),
+        bg: "linear-gradient(135deg, #0f2b5b 0%, #1d4ed8 58%, #ea580c 100%)"
+      },
+      {
+        tag: "赛事进行中 · 赛况速递",
+        title: "石牌校区 3v3 街头挑战赛：体科猛龙两连胜领跑 A 组",
+        desc: "所有完赛场次支持四节节次比分、球员技术统计表公开查询及在线成绩纠错申请。",
+        cta: "查看赛程与统计 →",
+        action: () => switchTab("schedule"),
+        bg: "linear-gradient(135deg, #132a4a 0%, #0f766e 65%, #16a34a 100%)"
+      },
+      {
+        tag: "视频集锦 · 后台自动转码",
+        title: "支持最大 1 GB 比赛视频上传，FFmpeg 自动转码 1080p",
+        desc: "合规 H.264 视频秒级换封装（-c copy），竖拍 4K 自动旋转转正与 faststart 优化，网页流畅拖动。",
+        cta: "体验转码队列 →",
+        action: () => { switchRole("admin"); switchTab("media"); },
+        bg: "linear-gradient(135deg, #2e1065 0%, #4338ca 55%, #2563eb 100%)"
+      }
+    ];
+
+    const EVENTS_DATA = [
+      { id: 1, title: "2026“体科杯”学院男篮 5v5", status: "published", label: "报名中", format: "分组 + 淘汰赛", campus: "石牌 / 大学城", teams: "上限 2 队（演示）", date: "2026-12-20 开赛" },
+      { id: 2, title: "石牌校区 3v3 街头挑战赛", status: "closed", label: "赛事进行中", format: "单循环赛", campus: "石牌东区球场", teams: "8 支球队", date: "进行至第 2 轮" },
+      { id: 3, title: "2026 新生杯三分球大赛", status: "finished", label: "已结束", format: "个人轮次排名", campus: "大学城体育馆", teams: "46 名球员", date: "2026-11-18 完赛" }
+    ];
+
+    const NEWS_DATA = [
+      { id: 1, tag: "自动草稿", date: "2026-12-02", title: "【公告】2026“体科杯”男篮联赛正式发布，附报名与候补规则", body: "本文由系统在赛事首次发布时自动生成草稿，管理员经 Tiptap 富文本编辑器润色后发布。正文在入库和前台返回时均经过 <strong>nh3</strong> 11 标签白名单双重清洗，杜绝 XSS 注入与外链风险。" },
+      { id: 2, tag: "战报", date: "2026-12-05", title: "3v3 挑战赛首轮战罢：体科猛龙 78:66 力克光电先锋", body: "首轮比赛数据通过中文 Excel 模板上传，经“总比分 / 节次 / 球员统计”三块表逐格核对无误后发布，已同步计入球员跨赛事生涯数据。" },
+      { id: 3, tag: "指南", date: "2026-11-28", title: "队长必看：球衣号 0–99 查重规则与队徽上传要求", body: "同队有效成员球衣号不可重复；队徽支持 PNG/JPG/WebP，服务端按真实文件头校验、居中裁方并自动剥离 EXIF（含 GPS 位置）元数据后送管理员审核。" }
+    ];
+
+    const MATCHES_DATA = [
+      {
+        id: 101, round: "第 1 轮", venue: "石牌东区 1 号馆", time: "2026-12-05 19:00", done: true,
+        home: "体科猛龙队", away: "光电先锋队", hs: 78, as: 66,
+        periods: [[20,18,19,21],[16,17,15,18]],
+        players: [
+          { team: "体科猛龙队", no: 7, name: "球员 A（示例）", pts: 24, reb: 6, ast: 5 },
+          { team: "体科猛龙队", no: 11, name: "球员 B（示例）", pts: 19, reb: 9, ast: 2 },
+          { team: "体科猛龙队", no: 23, name: "球员 C（示例）", pts: 35, reb: 4, ast: 7 },
+          { team: "光电先锋队", no: 3, name: "球员 D（示例）", pts: 28, reb: 3, ast: 4 },
+          { team: "光电先锋队", no: 15, name: "球员 E（示例）", pts: 20, reb: 11, ast: 1 },
+          { team: "光电先锋队", no: 8, name: "球员 F（示例）", pts: 18, reb: 5, ast: 6 }
+        ]
+      },
+      {
+        id: 102, round: "第 1 轮", venue: "石牌东区 2 号馆", time: "2026-12-05 20:15", done: true,
+        home: "数科星火队", away: "经管飓风队", hs: 71, as: 64,
+        periods: [[18,15,20,18],[15,19,14,16]],
+        players: [
+          { team: "数科星火队", no: 9, name: "球员 G（示例）", pts: 29, reb: 5, ast: 4 },
+          { team: "数科星火队", no: 14, name: "球员 H（示例）", pts: 42, reb: 10, ast: 3 },
+          { team: "经管飓风队", no: 1, name: "球员 I（示例）", pts: 34, reb: 4, ast: 5 },
+          { team: "经管飓风队", no: 30, name: "球员 J（示例）", pts: 30, reb: 8, ast: 2 }
+        ]
+      },
+      {
+        id: 103, round: "第 2 轮", venue: "石牌东区 1 号馆", time: "2026-12-12 19:00", done: false,
+        home: "体科猛龙队", away: "数科星火队", hs: null, as: null
+      }
+    ];
+
+    const GALLERY_DATA = [
+      { type: "video", title: "体科猛龙 vs 光电先锋 · 全场十佳球", meta: "1080p H.264 · faststart · 02:14", bg: "linear-gradient(135deg,#1e3a8a,#ea580c)" },
+      { type: "video", title: "新生杯三分大赛决赛集锦", meta: "1080p H.264 · 竖拍自动转正 · 01:36", bg: "linear-gradient(135deg,#312e81,#0284c7)" },
+      { type: "photo", title: "揭幕战跳球瞬间（已去 EXIF）", meta: "1920×1280 JPEG · 品质 88", bg: "linear-gradient(135deg,#065f46,#0d9488)" },
+      { type: "photo", title: "快攻反击上篮特写", meta: "1920×1280 WebP · 已审核发布", bg: "linear-gradient(135deg,#7c2d12,#d97706)" },
+      { type: "photo", title: "赛后两队致意合影", meta: "1920×1280 JPEG · 已审核发布", bg: "linear-gradient(135deg,#1e293b,#475569)" },
+      { type: "video", title: "压哨绝杀慢动作回放", meta: "-c copy 无损封装 · 00:28", bg: "linear-gradient(135deg,#581c87,#db2777)" }
+    ];
+
+    let state = {};
+    let slideIdx = 0;
+    let role = "student";
+    let tab = "home";
+    let eventFilter = "all";
+    let sheetData = null;
+
+    function initialState() {
+      return {
+        capacity: 2,
+        regs: [
+          { id: 1, name: "体科猛龙队", jerseys: [7, 11, 23], status: "approved" },
+          { id: 2, name: "光电先锋队", jerseys: [3, 8, 15], status: "approved" }
+        ],
+        todos: [
+          { id: 1, kind: "reg", label: "报名审核", title: "物电飞跃队 · 申请参加 3v3 挑战赛", detail: "3 名队员已全部确认，球衣号 #4/#9/#21 无冲突", time: "10 分钟前" },
+          { id: 2, kind: "emblem", label: "队徽审核", title: "光电先锋队 · 上传新队徽（PNG 512×512）", detail: "已通过文件头校验与 EXIF 剥离", time: "28 分钟前" },
+          { id: 3, kind: "corr", label: "成绩纠错", title: "第 1 轮 体科猛龙 vs 光电先锋", detail: "球员 #7 反馈助攻应为 6 次（原记录 5 次）", time: "1 小时前" },
+          { id: 4, kind: "user", label: "找回密码", title: "学生 2025****18 · 人工密码重置申请", detail: "核验后将仅向办理人一次性交付临时密码（首次登录强制改密）", time: "2 小时前" }
+        ],
+        mediaTasks: [
+          { id: 501, name: "体科杯_揭幕战集锦.mp4", mode: "-c copy（合规直封）", status: "done", pct: 100, msg: "已完成 · 生成 1080p faststart 与封面帧" }
+        ],
+        logs: [
+          { time: "09:30:12", text: "系统启动自检：ffmpeg 支持 libx264 / aac，/health/worker = 200" },
+          { time: "09:15:04", text: "管理员 发布赛事「2026“体科杯”学院男篮 5v5」，自动生成新闻草稿 #1" }
+        ],
+        nextId: 10
+      };
+    }
+
+    function defaultSheet() {
+      return {
+        home: "体科猛龙队", away: "光电先锋队",
+        homeTotal: 78, awayTotal: 66,
+        homeP: [20, 18, 19, 21],
+        awayP: [16, 17, 15, 18],
+        players: [
+          { side: "home", no: 7, name: "球员 A", pts: 24, reb: 6, ast: 5 },
+          { side: "home", no: 11, name: "球员 B", pts: 19, reb: 9, ast: 2 },
+          { side: "home", no: 23, name: "球员 C", pts: 35, reb: 4, ast: 7 },
+          { side: "away", no: 3, name: "球员 D", pts: 28, reb: 3, ast: 4 },
+          { side: "away", no: 15, name: "球员 E", pts: 20, reb: 11, ast: 1 },
+          { side: "away", no: 8, name: "球员 F", pts: 18, reb: 5, ast: 6 }
+        ]
+      };
+    }
+
+    function nowStr() {
+      const d = new Date();
+      return d.toTimeString().slice(0, 8);
+    }
+
+    function addLog(text) {
+      state.logs.unshift({ time: nowStr(), text });
+      renderAuditLogs();
+    }
+
+    function toast(msg, type = "") {
+      const w = document.getElementById("toastWrap");
+      const el = document.createElement("div");
+      el.className = "toast " + type;
+      el.textContent = msg;
+      w.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function updateBadges() {
+      const n = state.todos.length;
+      const top = document.getElementById("topAdminBadge");
+      top.textContent = n;
+      top.classList.toggle("zero", n === 0);
+      const sub = document.getElementById("subTodoBadge");
+      if (sub) {
+        sub.textContent = n;
+        sub.classList.toggle("zero", n === 0);
+      }
+      document.getElementById("kpiTodoTotal").textContent = n;
+      document.getElementById("kpiTodoReg").textContent = state.todos.filter(t => t.kind === "reg" || t.kind === "emblem").length;
+      document.getElementById("kpiTodoCorr").textContent = state.todos.filter(t => t.kind === "corr").length;
+      document.getElementById("kpiTodoUser").textContent = state.todos.filter(t => t.kind === "user").length;
+    }
+
+    const TABS = {
+      student: [
+        { id: "home", label: "首页门户" },
+        { id: "events", label: "赛事 & 报名候补" },
+        { id: "schedule", label: "赛程 & 积分榜" },
+        { id: "gallery", label: "照片 & 集锦" }
+      ],
+      admin: [
+        { id: "todo", label: "待办红点 & 审计", badge: true },
+        { id: "schedule", label: "自动排程算法" },
+        { id: "results", label: "成绩三块表校验" },
+        { id: "media", label: "视频转码队列" }
+      ],
+      pm: [
+        { id: "overview", label: "架构 · 取舍 · 安全验收" }
+      ]
+    };
+
+    function switchRole(newRole) {
+      role = newRole;
+      document.querySelectorAll(".role-btn").forEach(b => b.classList.toggle("active", b.dataset.role === role));
+      const inner = document.getElementById("subnavInner");
+      inner.innerHTML = TABS[role].map(t => `
+        <button class="tab-btn" data-tab="${t.id}" onclick="switchTab('${t.id}')">
+          ${t.label}
+          ${t.badge ? `<span id="subTodoBadge" class="badge-dot">${state.todos.length}</span>` : ""}
+        </button>
+      `).join("");
+      switchTab(TABS[role][0].id);
+      updateBadges();
+    }
+
+    function switchTab(newTab) {
+      tab = newTab;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".view").forEach(v => v.classList.add("hidden"));
+      const target = document.getElementById(`view-${role}-${tab}`);
+      if (target) target.classList.remove("hidden");
+    }
+
+    function renderHero() {
+      const s = SLIDES[slideIdx];
+      const box = document.getElementById("heroBox");
+      box.style.background = s.bg;
+      box.innerHTML = `
+        <div>
+          <span class="hero-tag">${s.tag}</span>
+          <h1>${s.title}</h1>
+          <p>${s.desc}</p>
+        </div>
+        <div class="hero-footer">
+          <button class="btn btn-hero" id="heroCtaBtn">${s.cta}</button>
+          <div class="carousel-dots">
+            ${SLIDES.map((_, i) => `<button class="carousel-dot ${i===slideIdx?'active':''}" onclick="setSlide(${i})" aria-label="轮播 ${i+1}"></button>`).join("")}
+          </div>
+        </div>
+      `;
+      document.getElementById("heroCtaBtn").onclick = s.action;
+    }
+
+    function setSlide(i) { slideIdx = i; renderHero(); }
+
+    function statusClass(s) {
+      if (s === "published") return "st-open";
+      if (s === "closed") return "st-live";
+      return "st-done";
+    }
+
+    function renderHome() {
+      renderHero();
+      document.getElementById("homeEventsList").innerHTML = EVENTS_DATA.map(e => `
+        <div style="border:1px solid var(--border);border-radius:9px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;" onclick="switchTab('events')">
+          <div>
+            <div style="font-weight:700;color:var(--navy);">${e.title}</div>
+            <div class="muted">${e.format} · ${e.campus} · ${e.date}</div>
+          </div>
+          <span class="status ${statusClass(e.status)}">${e.label}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("homeNewsList").innerHTML = NEWS_DATA.map(n => `
+        <div style="border:1px solid var(--border);border-radius:9px;padding:10px 12px;cursor:pointer;" onclick="openNews(${n.id})">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+            <span class="status st-open">${n.tag}</span>
+            <span class="muted">${n.date}</span>
+          </div>
+          <div style="font-weight:700;color:var(--text);">${n.title}</div>
+        </div>
+      `).join("");
+    }
+
+    function openNews(id) {
+      const n = NEWS_DATA.find(x => x.id === id);
+      openModal(`
+        <div class="card-header">
+          <span class="status st-open">${n.tag} · ${n.date}</span>
+          <button class="btn btn-sm btn-ghost" onclick="closeModal()">关闭</button>
+        </div>
+        <h2 style="font-size:19px;color:var(--navy);margin-bottom:10px;">${n.title}</h2>
+        <p style="font-size:14px;line-height:1.75;color:#334155;">${n.body}</p>
+        <div style="margin-top:16px;padding:10px 12px;background:var(--surface-soft);border-radius:8px;font-size:12px;color:var(--muted);">
+          安全说明：仅允许 <code>h2/h3/p/strong/em/ul/ol/li/a/img/br</code> 11 种标签；外链自动加 <code>rel="noopener"</code>；插图限定本站 <code>/api/files/&lt;id&gt;</code>。
+        </div>
+      `);
+    }
+
+    function renderEvents() {
+      const filters = [
+        { k: "all", l: "全部 (3)" },
+        { k: "published", l: "报名中" },
+        { k: "closed", l: "赛事进行中" },
+        { k: "finished", l: "已结束" }
+      ];
+      document.getElementById("eventFilterChips").innerHTML = filters.map(f =>
+        `<button class="chip ${eventFilter===f.k?'active':''}" onclick="eventFilter='${f.k}';renderEvents()">${f.l}</button>`
+      ).join("");
+
+      const list = eventFilter === "all" ? EVENTS_DATA : EVENTS_DATA.filter(e => e.status === eventFilter);
+      document.getElementById("eventsGrid").innerHTML = list.map(e => `
+        <div class="card" style="box-shadow:none;background:var(--surface-soft);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="status ${statusClass(e.status)}">${e.label}</span>
+            <span class="muted">${e.format}</span>
+          </div>
+          <div style="font-weight:800;font-size:15px;color:var(--navy);margin-bottom:4px;">${e.title}</div>
+          <div class="muted">${e.campus} · ${e.teams}</div>
+          <div class="muted" style="margin-top:2px;">${e.date}</div>
+        </div>
+      `).join("");
+
+      renderRosterInputs([
+        { name: "张同学（队长）", no: 10 },
+        { name: "李同学", no: 24 },
+        { name: "王同学", no: 33 }
+      ]);
+      renderRegQueue();
+    }
+
+    function renderRosterInputs(rows) {
+      document.getElementById("rosterInputs").innerHTML = rows.map((r, i) => `
+        <div class="form-row" style="margin:0;">
+          <input class="input roster-name" style="flex:1;" value="${r.name}" placeholder="队员姓名" />
+          <span class="muted">#</span>
+          <input class="input roster-no" type="number" min="0" max="99" style="width:74px;" value="${r.no}" oninput="validateJerseys()" />
+        </div>
+      `).join("");
+      validateJerseys();
+    }
+
+    function fillDuplicateJersey() {
+      const inputs = document.querySelectorAll(".roster-no");
+      if (inputs.length >= 2) inputs[1].value = inputs[0].value;
+      validateJerseys();
+    }
+
+    function validateJerseys() {
+      const inputs = Array.from(document.querySelectorAll(".roster-no"));
+      const seen = new Map();
+      let err = "";
+      inputs.forEach(inp => inp.classList.remove("invalid"));
+      inputs.forEach(inp => {
+        const raw = inp.value.trim();
+        const v = Number(raw);
+        if (raw === "" || !Number.isInteger(v) || v < 0 || v > 99) {
+          inp.classList.add("invalid");
+          err = "球衣号必须为 0–99 的整数";
+        } else if (seen.has(v)) {
+          inp.classList.add("invalid");
+          seen.get(v).classList.add("invalid");
+          err = `同队球衣号 #${v} 重复，请修改后再提交`;
+        } else {
+          seen.set(v, inp);
+        }
+      });
+      const box = document.getElementById("jerseyError");
+      if (err) { box.textContent = "⚠ " + err; box.classList.remove("hidden"); }
+      else box.classList.add("hidden");
+      return !err;
+    }
+
+    function submitTeamReg() {
+      if (!validateJerseys()) { toast("请先修正球衣号冲突", "err"); return; }
+      const name = document.getElementById("teamNameInput").value.trim() || ("新报名队伍 " + state.nextId);
+      const jerseys = Array.from(document.querySelectorAll(".roster-no")).map(i => Number(i.value));
+      const occupied = state.regs.filter(r => r.status === "approved" || r.status === "pending").length;
+      const isWait = occupied >= state.capacity;
+      const reg = { id: state.nextId++, name, jerseys, status: isWait ? "waitlisted" : "pending" };
+      state.regs.push(reg);
+      if (!isWait) {
+        state.todos.unshift({
+          id: state.nextId++, kind: "reg", label: "报名审核",
+          title: `${name} · 新提交「体科杯」报名`,
+          detail: `球衣号 ${jerseys.map(j => "#" + j).join("/")} 已通过查重`, time: "刚刚", regId: reg.id
+        });
+        toast(`「${name}」已提交待审核，管理员红点 +1！`, "ok");
+        addLog(`队长 提交「${name}」报名 → pending（管理员待办 +1）`);
+      } else {
+        toast(`名额已满（${occupied}/${state.capacity}），「${name}」自动进入候补队列！`, "warn");
+        addLog(`系统 名额已满，「${name}」自动进入 waitlisted 候补队列`);
+      }
+      document.getElementById("teamNameInput").value = "人工智能猎鹰队 #" + (state.regs.length + 1);
+      renderRegQueue();
+      renderTodos();
+      updateBadges();
+    }
+
+    function simulateWithdraw() {
+      const idx = state.regs.findIndex(r => r.status === "approved");
+      if (idx === -1) { toast("当前没有已通过的队伍可退赛", "warn"); return; }
+      const gone = state.regs.splice(idx, 1)[0];
+      const nextWait = state.regs.find(r => r.status === "waitlisted");
+      if (nextWait) {
+        nextWait.status = "pending";
+        state.todos.unshift({
+          id: state.nextId++, kind: "reg", label: "候补递补",
+          title: `${nextWait.name} · 候补自动递补待审`,
+          detail: `因「${gone.name}」退赛，系统按提交顺序自动递补`, time: "刚刚", regId: nextWait.id
+        });
+        toast(`「${gone.name}」退赛 → 候补「${nextWait.name}」已自动递补！`, "ok");
+        addLog(`系统 「${gone.name}」退赛，触发 promote() 自动递补「${nextWait.name}」`);
+      } else {
+        toast(`「${gone.name}」已退赛，现空出 1 个名额！`, "ok");
+        addLog(`队伍 「${gone.name}」退赛，当前空出 1 个名额`);
+      }
+      renderRegQueue();
+      renderTodos();
+      updateBadges();
+    }
+
+    function renderRegQueue() {
+      const occ = state.regs.filter(r => r.status === "approved" || r.status === "pending").length;
+      const badge = document.getElementById("capBadge");
+      if (occ >= state.capacity) {
+        badge.className = "status st-wait";
+        badge.textContent = `名额 ${occ} / ${state.capacity}（已满，新报名进候补）`;
+      } else {
+        badge.className = "status st-open";
+        badge.textContent = `名额 ${occ} / ${state.capacity}（可直接报名）`;
+      }
+      let wIdx = 0;
+      document.getElementById("regQueueBody").innerHTML = state.regs.map((r, i) => {
+        let stHtml = `<span class="status st-ok">已通过</span>`;
+        let seq = `正选 #${i + 1}`;
+        if (r.status === "pending") { stHtml = `<span class="status st-open">待审核</span>`; seq = `正选待审`; }
+        if (r.status === "waitlisted") { wIdx++; stHtml = `<span class="status st-wait">候补中</span>`; seq = `候补 #${wIdx}`; }
+        return `<tr><td><strong>${r.name}</strong></td><td class="muted">${r.jerseys.map(j => "#" + j).join(" ")}</td><td>${stHtml}</td><td class="num muted">${seq}</td></tr>`;
+      }).join("");
+      document.getElementById("kpiTeams").textContent = 16 + state.regs.filter(r => r.status === "approved").length;
+    }
+
+    function renderSchedulePublic() {
+      document.getElementById("publicMatchesList").innerHTML = MATCHES_DATA.map(m => `
+        <div class="match-card" onclick="openMatch(${m.id})">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="muted">${m.round} · ${m.venue} · ${m.time}</span>
+            <span class="status ${m.done ? 'st-ok' : 'st-open'}">${m.done ? '已完赛 · 点看统计' : '未开赛'}</span>
+          </div>
+          <div class="score-line">
+            <span>${m.home}</span>
+            <span class="score-num">${m.done ? `${m.hs} : ${m.as}` : "VS"}</span>
+            <span>${m.away}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openMatch(id) {
+      const m = MATCHES_DATA.find(x => x.id === id);
+      if (!m.done) { toast("该场次尚未开赛，暂无技术统计"); return; }
+      openModal(`
+        <div class="card-header">
+          <div>
+            <span class="status st-ok">${m.round} · 已发布成绩</span>
+            <span class="muted" style="margin-left:6px;">${m.venue} · ${m.time}</span>
+          </div>
+          <button class="btn btn-sm btn-ghost" onclick="closeModal()">关闭</button>
+        </div>
+        <h2 style="font-size:20px;color:var(--navy);text-align:center;margin:8px 0 14px;">
+          ${m.home} <span style="color:var(--amber);margin:0 8px;">${m.hs} : ${m.as}</span> ${m.away}
+        </h2>
+        <div style="font-weight:700;margin-bottom:6px;">节次比分</div>
+        <table style="margin-bottom:14px;">
+          <thead><tr><th>球队</th><th class="center">Q1</th><th class="center">Q2</th><th class="center">Q3</th><th class="center">Q4</th><th class="center">总分</th></tr></thead>
+          <tbody>
+            <tr><td><strong>${m.home}</strong></td>${m.periods[0].map(v => `<td class="center">${v}</td>`).join("")}<td class="center"><strong>${m.hs}</strong></td></tr>
+            <tr><td><strong>${m.away}</strong></td>${m.periods[1].map(v => `<td class="center">${v}</td>`).join("")}<td class="center"><strong>${m.as}</strong></td></tr>
+          </tbody>
+        </table>
+        <div style="font-weight:700;margin-bottom:6px;">球员技术统计（模拟示例）</div>
+        <table style="margin-bottom:16px;">
+          <thead><tr><th>球队</th><th>号</th><th>球员</th><th class="num">得分</th><th class="num">篮板</th><th class="num">助攻</th></tr></thead>
+          <tbody>
+            ${m.players.map(p => `<tr><td class="muted">${p.team}</td><td>#${p.no}</td><td>${p.name}</td><td class="num"><strong>${p.pts}</strong></td><td class="num">${p.reb}</td><td class="num">${p.ast}</td></tr>`).join("")}
+          </tbody>
+        </table>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <span class="muted">发现数据有误？球员可发起成绩纠错申请</span>
+          <button class="btn btn-amber btn-sm" onclick="submitCorrection(${m.id})">提交成绩纠错（推至管理员红点）</button>
+        </div>
+      `);
+    }
+
+    function submitCorrection(matchId) {
+      const m = MATCHES_DATA.find(x => x.id === matchId);
+      state.todos.unshift({
+        id: state.nextId++, kind: "corr", label: "成绩纠错",
+        title: `${m.home} vs ${m.away} · 新纠错申请`,
+        detail: "球员反馈个人篮板统计少记 1 次，请核对原始记录表", time: "刚刚"
+      });
+      addLog(`球员 提交「${m.home} vs ${m.away}」成绩纠错申请`);
+      renderTodos();
+      updateBadges();
+      closeModal();
+      toast("纠错申请已提交！切到「管理员工作区」可见红点 +1", "ok");
+    }
+
+    function renderGallery() {
+      document.getElementById("galleryGrid").innerHTML = GALLERY_DATA.map((g, i) => `
+        <div class="gallery-thumb" style="background:${g.bg};" onclick="toast('演示模式：${g.title}（${g.meta}）')">
+          <span class="play-badge">${g.type === 'video' ? '▶ 视频' : '📷 照片'}</span>
+          <div>${g.title}</div>
+          <div style="font-size:11px;font-weight:400;opacity:0.88;margin-top:2px;">${g.meta}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderTodos() {
+      const box = document.getElementById("todoList");
+      if (!state.todos.length) {
+        box.innerHTML = `<div style="text-align:center;padding:34px 12px;color:var(--green);font-weight:700;">🎉 全部待办已清空，红点归零！<div class="muted" style="font-weight:400;margin-top:4px;">可回到前台提交新报名或成绩纠错重新触发红点。</div></div>`;
+        return;
+      }
+      box.innerHTML = state.todos.map(t => `
+        <div style="border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--surface-soft);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span class="status ${t.kind==='corr'?'st-live':t.kind==='user'?'st-wait':'st-open'}">${t.label}</span>
+            <span class="muted">${t.time}</span>
+          </div>
+          <div style="font-weight:700;color:var(--navy);">${t.title}</div>
+          <div class="muted" style="margin:3px 0 9px;">${t.detail}</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-sm btn-green" onclick="handleTodo(${t.id}, 'approve')">通过</button>
+            <button class="btn btn-sm btn-danger" onclick="handleTodo(${t.id}, 'reject')">退回修改</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function handleTodo(id, act) {
+      const idx = state.todos.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const item = state.todos.splice(idx, 1)[0];
+      if (item.regId) {
+        const reg = state.regs.find(r => r.id === item.regId);
+        if (reg) {
+          if (act === "approve") reg.status = "approved";
+          else state.regs = state.regs.filter(r => r.id !== item.regId);
+          renderRegQueue();
+        }
+      }
+      const word = act === "approve" ? "已通过" : "已退回";
+      const extra = (item.kind === "user" && act === "approve") ? "（已一次性生成 24h 临时密码）" : "";
+      addLog(`管理员 ${word}【${item.label}】${item.title}${extra}`);
+      toast(`${word}：${item.title}${extra}`, act === "approve" ? "ok" : "warn");
+      renderTodos();
+      updateBadges();
+    }
+
+    function renderAuditLogs() {
+      document.getElementById("auditLogList").innerHTML = state.logs.map(l => `
+        <div class="log-line">
+          <span>${l.text}</span>
+          <span class="muted" style="white-space:nowrap;font-variant-numeric:tabular-nums;">${l.time}</span>
+        </div>
+      `).join("");
+    }
+
+    // Real circle_rounds round-robin algorithm (mirroring backend scheduling.py)
+    function circleRounds(teams) {
+      const arr = [...teams];
+      if (arr.length % 2 === 1) arr.push(null);
+      const n = arr.length;
+      const rounds = [];
+      for (let r = 0; r < n - 1; r++) {
+        const pairs = [];
+        for (let i = 0; i < n / 2; i++) {
+          const a = arr[i], b = arr[n - 1 - i];
+          pairs.push([a, b]);
+        }
+        rounds.push(pairs);
+        const fixed = arr[0];
+        const rest = arr.slice(1);
+        rest.unshift(rest.pop());
+        arr.splice(0, n, fixed, ...rest);
+      }
+      return rounds;
+    }
+
+    function runScheduler(silent = false) {
+      const cnt = Number(document.getElementById("schedCount").value);
+      const venues = Number(document.getElementById("schedVenues").value);
+      const slotMin = Number(document.getElementById("schedSlot").value);
+      const pool = ["体科猛龙", "光电先锋", "数科星火", "经管飓风", "计科飞鹰", "软件雷霆", "物电闪电", "文院新星"].slice(0, cnt);
+      const rounds = circleRounds(pool);
+      const venueNames = ["石牌东区 1 号馆", "石牌东区 2 号馆"];
+      let html = `<div class="grid grid-2">`;
+      rounds.forEach((pairs, ri) => {
+        let minCursor = 18 * 60 + 30;
+        let vIdx = 0;
+        const rows = pairs.map(([a, b]) => {
+          if (!a || !b) return `<div class="muted" style="padding:5px 0;">• 轮空：<strong>${a || b}</strong></div>`;
+          const hh = String(Math.floor(minCursor / 60)).padStart(2, "0");
+          const mm = String(minCursor % 60).padStart(2, "0");
+          const vn = venueNames[vIdx % venues];
+          vIdx++;
+          if (vIdx % venues === 0) minCursor += slotMin;
+          return `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--border);font-size:13px;">
+            <span><strong>${a}</strong> vs <strong>${b}</strong></span>
+            <span class="muted">${hh}:${mm} · ${vn}</span>
+          </div>`;
+        }).join("");
+        html += `<div class="card" style="box-shadow:none;background:var(--surface-soft);padding:12px 14px;">
+          <div style="font-weight:700;color:var(--navy);margin-bottom:6px;">第 ${ri + 1} 轮</div>${rows}
+        </div>`;
+      });
+      html += `</div>`;
+      document.getElementById("schedOutput").innerHTML = html;
+      if (!silent) {
+        addLog(`管理员 运行 circle_rounds 自动排程：${cnt} 支队 / ${rounds.length} 轮 / ${venues} 块场地`);
+        toast(`已生成 ${cnt} 支队伍共 ${rounds.length} 轮无冲突赛程！`, "ok");
+      }
+    }
+
+    function renderSheet() {
+      const hpSum = sheetData.homeP.reduce((a, b) => a + b, 0);
+      const apSum = sheetData.awayP.reduce((a, b) => a + b, 0);
+      const hPlSum = sheetData.players.filter(p => p.side === "home").reduce((a, p) => a + p.pts, 0);
+      const aPlSum = sheetData.players.filter(p => p.side === "away").reduce((a, p) => a + p.pts, 0);
+
+      const errs = [];
+      if (hpSum !== sheetData.homeTotal) errs.push(`${sheetData.home}：节次合计 (${hpSum}) ≠ 填报总分 (${sheetData.homeTotal})`);
+      if (apSum !== sheetData.awayTotal) errs.push(`${sheetData.away}：节次合计 (${apSum}) ≠ 填报总分 (${sheetData.awayTotal})`);
+      if (hPlSum !== sheetData.homeTotal) errs.push(`${sheetData.home}：球员得分合计 (${hPlSum}) ≠ 填报总分 (${sheetData.homeTotal})`);
+      if (aPlSum !== sheetData.awayTotal) errs.push(`${sheetData.away}：球员得分合计 (${aPlSum}) ≠ 填报总分 (${sheetData.awayTotal})`);
+
+      const banner = document.getElementById("sheetValidationBanner");
+      const btn = document.getElementById("publishSheetBtn");
+      if (errs.length) {
+        banner.innerHTML = `<div style="background:var(--red-soft);border:1px solid #fecaca;color:var(--red);padding:9px 12px;border-radius:8px;font-size:12.5px;"><strong>❌ 逐格校验未通过（已拦截发布）：</strong> ${errs.join(" ｜ ")}</div>`;
+        btn.disabled = true; btn.style.opacity = "0.5";
+      } else {
+        banner.innerHTML = `<div style="background:var(--green-soft);border:1px solid #bbf7d0;color:var(--green);padding:9px 12px;border-radius:8px;font-size:12.5px;"><strong>✅ 三块表核对完全一致：</strong> 总比分、四节比分与球员得分明细 100% 对齐，可安全审核发布。</div>`;
+        btn.disabled = false; btn.style.opacity = "1";
+      }
+
+      document.getElementById("sheetSummaryBody").innerHTML = `
+        <tr>
+          <td><strong>${sheetData.home}</strong></td>
+          <td class="center"><input class="cell-input ${hpSum!==sheetData.homeTotal||hPlSum!==sheetData.homeTotal?'err':''}" type="number" value="${sheetData.homeTotal}" oninput="sheetData.homeTotal=Number(this.value||0);renderSheet()" /></td>
+          <td class="center" style="color:${hpSum!==sheetData.homeTotal?'var(--red)':'var(--green)'};font-weight:700;">${hpSum}</td>
+          <td class="center" style="color:${hPlSum!==sheetData.homeTotal?'var(--red)':'var(--green)'};font-weight:700;">${hPlSum}</td>
+        </tr>
+        <tr>
+          <td><strong>${sheetData.away}</strong></td>
+          <td class="center"><input class="cell-input ${apSum!==sheetData.awayTotal||aPlSum!==sheetData.awayTotal?'err':''}" type="number" value="${sheetData.awayTotal}" oninput="sheetData.awayTotal=Number(this.value||0);renderSheet()" /></td>
+          <td class="center" style="color:${apSum!==sheetData.awayTotal?'var(--red)':'var(--green)'};font-weight:700;">${apSum}</td>
+          <td class="center" style="color:${aPlSum!==sheetData.awayTotal?'var(--red)':'var(--green)'};font-weight:700;">${aPlSum}</td>
+        </tr>
+      `;
+
+      document.getElementById("sheetPeriodBody").innerHTML = `
+        <tr>
+          <td><strong>${sheetData.home}</strong></td>
+          ${sheetData.homeP.map((v, i) => `<td class="center"><input class="cell-input ${hpSum!==sheetData.homeTotal?'err':''}" type="number" value="${v}" oninput="sheetData.homeP[${i}]=Number(this.value||0);renderSheet()" /></td>`).join("")}
+        </tr>
+        <tr>
+          <td><strong>${sheetData.away}</strong></td>
+          ${sheetData.awayP.map((v, i) => `<td class="center"><input class="cell-input ${apSum!==sheetData.awayTotal?'err':''}" type="number" value="${v}" oninput="sheetData.awayP[${i}]=Number(this.value||0);renderSheet()" /></td>`).join("")}
+        </tr>
+      `;
+
+      document.getElementById("sheetPlayerBody").innerHTML = sheetData.players.map((p, i) => {
+        const mismatch = (p.side === "home" ? hPlSum !== sheetData.homeTotal : aPlSum !== sheetData.awayTotal);
+        return `<tr>
+          <td class="muted">${p.side==="home"?sheetData.home:sheetData.away}</td>
+          <td>#${p.no}</td><td>${p.name}</td>
+          <td class="center"><input class="cell-input ${mismatch?'err':''}" type="number" value="${p.pts}" oninput="sheetData.players[${i}].pts=Number(this.value||0);renderSheet()" /></td>
+          <td class="center">${p.reb}</td><td class="center">${p.ast}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function breakSheetDemo() { sheetData.homeP[3] += 2; renderSheet(); toast("已把 Q4 比分多填 2 分，观察实时标红拦截", "warn"); }
+    function resetSheetDemo() { sheetData = defaultSheet(); renderSheet(); }
+    function publishSheet() {
+      addLog(`管理员 审核发布「${sheetData.home} ${sheetData.homeTotal}:${sheetData.awayTotal} ${sheetData.away}」成绩单 v2`);
+      toast("成绩单 v2 已发布并写入版本历史与审计日志！", "ok");
+    }
+
+    function enqueueVideo(kind) {
+      const id = state.nextId++;
+      const cfg = {
+        copy: { name: `半决赛_精彩扣篮_${id}.mp4`, mode: "-c copy（ffprobe 判定已合规）", speed: 34 },
+        transcode: { name: `iPhone_4K_HEVC_竖拍_${id}.mov`, mode: "libx264 crf=23 · 限 1080p · faststart", speed: 14 },
+        broken: { name: `损坏导出片段_${id}.mkv`, mode: "ffprobe 流探测", speed: 25, fail: true }
+      }[kind];
+      const task = { id, name: cfg.name, mode: cfg.mode, status: "processing", pct: 8, msg: "Worker 已通过 SKIP LOCKED 抢占任务，正在 ffprobe 探测……", fail: !!cfg.fail };
+      state.mediaTasks.unshift(task);
+      renderMediaQueue();
+      addLog(`Worker 抢占视频任务 #${id}：${cfg.name}`);
+
+      const timer = setInterval(() => {
+        const cur = state.mediaTasks.find(x => x.id === id);
+        if (!cur) { clearInterval(timer); return; }
+        if (cur.fail && cur.pct >= 45) {
+          clearInterval(timer);
+          cur.status = "failed";
+          cur.msg = "无法读取这个视频文件，可能已损坏或不是视频（原文件已保留，详细 ffmpeg 日志仅写服务端）";
+          renderMediaQueue();
+          toast("转码失败：已向管理员展示友好中文提示", "err");
+          return;
+        }
+        cur.pct = Math.min(100, cur.pct + cfg.speed);
+        if (cur.pct >= 100) {
+          clearInterval(timer);
+          cur.status = "done";
+          cur.msg = "复查 H.264/AAC 合格 · 已截封面并原子替换临时文件 .transcoding.mp4";
+          addLog(`Worker 完成视频任务 #${id}（${cfg.mode}）`);
+          toast(`视频「${cur.name}」转码完成！`, "ok");
+        } else {
+          cur.msg = `写入 .transcoding.mp4 中（${cur.pct}%）· 租约已续约（每 60s）`;
+        }
+        renderMediaQueue();
+      }, 420);
+    }
+
+    function retryVideo(id) {
+      const t = state.mediaTasks.find(x => x.id === id);
+      if (!t) return;
+      t.fail = false; t.status = "processing"; t.pct = 15; t.mode = "libx264 重试转码"; t.msg = "重新入队，转码中……";
+      renderMediaQueue();
+      const timer = setInterval(() => {
+        t.pct = Math.min(100, t.pct + 28);
+        if (t.pct >= 100) {
+          clearInterval(timer);
+          t.status = "done";
+          t.msg = "重试成功 · 已生成可播放 MP4 与封面帧";
+          addLog(`Worker 重试视频任务 #${id} 成功`);
+          toast("重试转码成功！", "ok");
+        }
+        renderMediaQueue();
+      }, 380);
+    }
+
+    function renderMediaQueue() {
+      document.getElementById("mediaQueueList").innerHTML = state.mediaTasks.map(t => {
+        const cls = t.status === "done" ? "st-ok" : t.status === "failed" ? "st-err" : "st-live";
+        const label = t.status === "done" ? "已完成" : t.status === "failed" ? "失败" : "处理中";
+        return `
+          <div style="border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--surface-soft);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div><strong>${t.name}</strong> <span class="muted">· ${t.mode}</span></div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <span class="status ${cls}">${label}</span>
+                ${t.status === "failed" ? `<button class="btn btn-sm btn-ghost" onclick="retryVideo(${t.id})">一键重试</button>` : ""}
+              </div>
+            </div>
+            <div class="muted" style="margin-top:4px;${t.status==='failed'?'color:var(--red);':''}">${t.msg}</div>
+            <div class="progress"><div class="progress-bar ${t.status==='done'?'ok':t.status==='failed'?'err':''}" style="width:${t.pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openModal(html) {
+      document.getElementById("modalContent").innerHTML = html;
+      document.getElementById("modalMask").classList.add("open");
+    }
+    function closeModal() { document.getElementById("modalMask").classList.remove("open"); }
+
+    function resetDemo() {
+      state = initialState();
+      sheetData = defaultSheet();
+      renderHome();
+      renderEvents();
+      renderSchedulePublic();
+      renderGallery();
+      renderTodos();
+      renderAuditLogs();
+      runScheduler(true);
+      renderSheet();
+      renderMediaQueue();
+      updateBadges();
+      toast("演示数据已重置", "ok");
+    }
+
+    // Boot
+    state = initialState();
+    sheetData = defaultSheet();
+    switchRole("student");
+    renderHome();
+    renderEvents();
+    renderSchedulePublic();
+    renderGallery();
+    renderTodos();
+    renderAuditLogs();
+    runScheduler(true);
+    renderSheet();
+    renderMediaQueue();
+    updateBadges();
+    setInterval(() => {
+      if (role === "student" && tab === "home") {
+        slideIdx = (slideIdx + 1) % SLIDES.length;
+        renderHero();
+      }
+    }, 6500);
+  </script>
+</body>
+</html>
